@@ -1,0 +1,274 @@
+[gd_scene load_steps=29 format=3 uid="uid://bcfxab7fqnlwg"]
+
+[ext_resource type="Script" uid="uid://5kvm0ojlugqx" path="res://scripts/room_1.gd" id="1_4xhvh"]
+[ext_resource type="Resource" uid="uid://701mqj74fxhm" path="res://dialogue/1_intro.dialogue" id="2_y5mqv"]
+[ext_resource type="Texture2D" uid="uid://b6q68i6sahlng" path="res://images/1_room.png" id="3_gu0is"]
+[ext_resource type="Resource" uid="uid://cu4qwu8lg5nfx" path="res://dialogue/1_finished.dialogue" id="3_hv3v0"]
+[ext_resource type="Texture2D" uid="uid://d06y05otxnoxq" path="res://images/light.png" id="4_1afn8"]
+[ext_resource type="Resource" uid="uid://whyoqi02iftq" path="res://dialogue/1_curtains_stuck.dialogue" id="4_m0003"]
+[ext_resource type="Resource" uid="uid://c0gaop61k20lw" path="res://dialogue/1_curtains_can't_open.dialogue" id="5_1afn8"]
+[ext_resource type="Script" uid="uid://bervqc0fos33f" path="res://scripts/rays.gd" id="5_y5mqv"]
+[ext_resource type="Texture2D" uid="uid://cikvo4txpx6hx" path="res://images/lamp.png" id="6_m0003"]
+[ext_resource type="PackedScene" uid="uid://bcgne0ss80woo" path="res://scenes/sphere_reflector.tscn" id="9_ncuik"]
+[ext_resource type="Texture2D" uid="uid://cnw20008h01ee" path="res://images/ClipboardImage_2025-11-24T172159.png" id="10_fa2c2"]
+[ext_resource type="Script" uid="uid://b6n6b8i3mblge" path="res://scripts/hints.gd" id="13_sl6s1"]
+[ext_resource type="Texture2D" uid="uid://csggdvfsq03i2" path="res://images/curtains_opened.png" id="13_y5mqv"]
+[ext_resource type="PackedScene" uid="uid://b1w12aapnq4dr" path="res://scenes/arrow.tscn" id="14_y5mqv"]
+[ext_resource type="Script" uid="uid://dy7l7xohs6gpf" path="res://scripts/instructions.gd" id="17_4oupy"]
+[ext_resource type="AudioStream" uid="uid://b07b4yip0ht3n" path="res://Audio/curtain-version-1-337564.mp3" id="17_y5mqv"]
+[ext_resource type="Texture2D" uid="uid://b4gu1vistwmu6" path="res://images/instruction_sun.png" id="18_fa2c2"]
+[ext_resource type="Texture2D" uid="uid://cdcs7yqatk42m" path="res://images/crank.png" id="18_m0003"]
+[ext_resource type="AudioStream" uid="uid://c6ms3l1brwcte" path="res://Audio/switch.mp3" id="19_hvue4"]
+[ext_resource type="AudioStream" uid="uid://bi0y43q3dtdje" path="res://Audio/rightanswer.mp3" id="20_2ubtq"]
+[ext_resource type="AudioStream" uid="uid://ca6tka71k3whg" path="res://Audio/wronganswer.mp3" id="21_sl6s1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3wwl0"]
+size = Vector2(131, 28)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sl6s1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2ubtq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2tqpo"]
+atlas = ExtResource("10_fa2c2")
+region = Rect2(1657.52, 587.981, 238.372, 194.659)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8vr6h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m0003"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y5mqv"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_4xhvh")
+intro = ExtResource("2_y5mqv")
+room_finished = ExtResource("3_hv3v0")
+curtains_stuck = ExtResource("4_m0003")
+curtains_cant_open = ExtResource("5_1afn8")
+
+[node name="TempBg" type="Sprite2D" parent="."]
+modulate = Color(0.10748, 0.10748, 0.10748, 1)
+position = Vector2(578, 324.5)
+scale = Vector2(0.9, 0.845052)
+texture = ExtResource("3_gu0is")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(1028, 418)
+scale = Vector2(1.35937, 1.22852)
+color = Color(0.554878, 0.452474, 0, 1)
+energy = 10.32
+texture = ExtResource("4_1afn8")
+
+[node name="LightSystem" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Mirror" type="Area2D" parent="LightSystem"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LightSystem/Mirror"]
+position = Vector2(655.5, 31)
+shape = SubResource("RectangleShape2D_3wwl0")
+
+[node name="Sprite2D" type="Sprite2D" parent="LightSystem/Mirror"]
+modulate = Color(0.140447, 0.140447, 0.140447, 1)
+position = Vector2(699.5, 25)
+scale = Vector2(0.756667, 0.636364)
+texture = ExtResource("6_m0003")
+
+[node name="SphereReflector" parent="LightSystem" instance=ExtResource("9_ncuik")]
+
+[node name="SphereReflector4" parent="LightSystem" instance=ExtResource("9_ncuik")]
+position = Vector2(62, -134)
+
+[node name="SphereReflector5" parent="LightSystem" instance=ExtResource("9_ncuik")]
+position = Vector2(-29, -259)
+
+[node name="ShowInstructions" type="Button" parent="." groups=["Buttons"]]
+offset_left = 991.0
+offset_top = 330.0
+offset_right = 1237.0
+offset_bottom = 532.0
+scale = Vector2(0.61, 0.61)
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_sl6s1")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2ubtq")
+icon = SubResource("AtlasTexture_2tqpo")
+
+[node name="ShowHint" type="Button" parent="." groups=["Buttons"]]
+offset_left = 1069.0
+offset_top = 12.0
+offset_right = 1137.0
+offset_bottom = 71.0
+tooltip_text = "open hint"
+text = "?"
+
+[node name="ClosedCurtain" type="ColorRect" parent="."]
+offset_left = 139.0
+offset_top = 54.0
+offset_right = 436.0
+offset_bottom = 426.0
+color = Color(0, 0, 0, 1)
+
+[node name="CurtainsOpened" type="Sprite2D" parent="."]
+position = Vector2(286, 225)
+texture = ExtResource("13_y5mqv")
+
+[node name="Curtain" type="Button" parent="." groups=["Buttons"]]
+modulate = Color(1, 1, 1, 0)
+offset_left = 143.0
+offset_top = 53.0
+offset_right = 442.0
+offset_bottom = 430.0
+action_mode = 0
+
+[node name="Arrow" parent="." groups=["Buttons"] instance=ExtResource("14_y5mqv")]
+
+[node name="Hints" type="Node2D" parent="."]
+visible = false
+script = ExtResource("13_sl6s1")
+
+[node name="ColorRect" type="ColorRect" parent="Hints"]
+light_mask = 0
+offset_left = 59.0
+offset_top = 85.0
+offset_right = 1099.0
+offset_bottom = 271.0
+color = Color(0.584314, 0.584314, 0.584314, 0.929412)
+
+[node name="CloseButton" type="Button" parent="Hints"]
+offset_left = 972.0
+offset_top = 95.0
+offset_right = 1082.0
+offset_bottom = 161.0
+text = "X"
+
+[node name="ActualHint" type="Label" parent="Hints"]
+offset_left = 171.0
+offset_top = 167.0
+offset_right = 1012.0
+offset_bottom = 258.0
+text = "Jullie moeten de kracht van de zon gebruiken om licht te creëren in de ruimte. De stralen van de zon moeten op het plafond terechtkomen."
+autowrap_mode = 1
+
+[node name="Hitn" type="Label" parent="Hints"]
+offset_left = 546.0
+offset_top = 100.0
+offset_right = 586.0
+offset_bottom = 123.0
+text = "Hint"
+
+[node name="Crank" type="Button" parent="." groups=["Buttons"]]
+offset_left = 1005.0
+offset_top = 330.0
+offset_right = 2013.0
+offset_bottom = 1338.0
+scale = Vector2(0.1185, 0.1185)
+focus_mode = 0
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8vr6h")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_m0003")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y5mqv")
+icon = ExtResource("18_m0003")
+
+[node name="Rays" type="Node2D" parent="."]
+position = Vector2(350, 266)
+script = ExtResource("5_y5mqv")
+
+[node name="Laser" type="RayCast2D" parent="Rays"]
+collide_with_areas = true
+
+[node name="Line2D" type="Line2D" parent="Rays"]
+position = Vector2(-351, -272)
+points = PackedVector2Array(1, -2, 216, 104, 410, -1, 112, -168, 334, -222)
+default_color = Color(1, 1, 0.701961, 1)
+
+[node name="CurtainSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_y5mqv")
+
+[node name="Instructions" type="Node2D" parent="."]
+light_mask = 0
+script = ExtResource("17_4oupy")
+
+[node name="ColorRect2" type="ColorRect" parent="Instructions"]
+offset_left = 51.0
+offset_top = 44.0
+offset_right = 1077.0
+offset_bottom = 563.0
+
+[node name="ColorRect" type="ColorRect" parent="Instructions"]
+light_mask = 0
+offset_left = 79.0
+offset_top = 63.0
+offset_right = 1092.0
+offset_bottom = 582.0
+color = Color(0.696595, 0.466588, 0.558643, 1)
+
+[node name="CloseButton" type="Button" parent="Instructions"]
+offset_left = 971.0
+offset_top = 88.0
+offset_right = 1081.0
+offset_bottom = 154.0
+text = "X"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Instructions"]
+offset_left = 163.0
+offset_top = 124.0
+offset_right = 927.0
+offset_bottom = 478.0
+theme_override_font_sizes/font_size = 20
+text = "Dit raadsel gaat over een kracht in de ruimte tussen verschillende hemellichamen. Kunnen jullie bepalen over welk hemellichaam het gaat? 
+
+
+Fgrav = 3,52 * 10^22 N 
+G = constante(zelf opzoeken) 
+Maarde = (zelf opzoeken) 
+r = 1,496 * 10^11 
+m = onbekende 
+
+
+Hulpmiddelen: 
+Binas tabel 31 + 32C + 7A"
+autowrap_mode = 2
+
+[node name="AnswerField" type="LineEdit" parent="Instructions"]
+light_mask = 0
+offset_left = 168.0
+offset_top = 494.0
+offset_right = 934.0
+offset_bottom = 551.0
+metadata/_edit_use_anchors_ = true
+
+[node name="SubmitButton" type="Button" parent="Instructions"]
+light_mask = 0
+offset_left = 953.0
+offset_top = 492.0
+offset_right = 1058.0
+offset_bottom = 550.0
+text = "Submit"
+metadata/_edit_use_anchors_ = true
+
+[node name="InstructionSun" type="Sprite2D" parent="Instructions"]
+position = Vector2(658, 316)
+texture = ExtResource("18_fa2c2")
+
+[node name="Audio" type="Node2D" parent="."]
+
+[node name="Click" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("19_hvue4")
+
+[node name="Rightanswer" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("20_2ubtq")
+
+[node name="Wronganswer" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("21_sl6s1")
+
+[connection signal="pressed" from="ShowInstructions" to="Instructions" method="_on_show_instructions_pressed"]
+[connection signal="pressed" from="ShowHint" to="Hints" method="_on_show_hint_pressed"]
+[connection signal="pressed" from="Curtain" to="." method="_on_curtain_pressed"]
+[connection signal="pressed" from="Hints/CloseButton" to="Hints" method="_on_close_button_pressed"]
+[connection signal="pressed" from="Crank" to="." method="_on_crank_pressed"]
+[connection signal="pressed" from="Instructions/CloseButton" to="Instructions" method="_on_close_button_pressed"]
+[connection signal="pressed" from="Instructions/SubmitButton" to="Instructions" method="_on_submit_button_pressed"]
